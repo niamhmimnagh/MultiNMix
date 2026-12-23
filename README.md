@@ -130,10 +130,11 @@ The `birds` dataset is currently a data frame of dimension (600, 10). It needs t
            Species = sort(unique(birds$English_Common_Name)),
              Year = sort(unique(birds$Year)))
 ```
-The function `MNM_fit` in the `MultiNMix` package allows for easy implementation of a multi-species N-mixture model using data of this format. 
+The function `MNM_fit` in the `MultiNMix` package allows for easy implementation of a multi-species N-mixture model. When `AR = FALSE`, `Y` must be a 3D array with dimensions `(R, T, S)` (for example, by subsetting to a single year); when `AR = TRUE`, `Y` is a 4D array with dimensions `(R, T, S, K)`.
 
 ```R
-model<-MNM_fit((Y=Y, AR=FALSE, Hurdle=FALSE))
+Y_2016 <- Y[, , , "2016"]
+model <- MNM_fit(Y = Y_2016, AR = FALSE, Hurdle = FALSE)
 ```
 
 We can then access elements of the model as follows:
